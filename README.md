@@ -1,70 +1,193 @@
-# Getting Started with Create React App
+# DT Webpage - Digital Twin Hub
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A radial hub homepage showcasing a digital twin ecosystem with interconnected nodes for climate, energy, and infrastructure insights.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Radial Hub Design**: Central TeXUS logo with interconnected tiles in a circular layout
+- **Interactive Connections**: Hover effects that highlight connections between nodes
+- **Responsive Design**: Works on desktop and mobile devices
+- **Accessibility**: Semantic HTML, keyboard navigation, focus management, and reduced motion support
+- **Page Transitions**: Smooth animations using Framer Motion
+- **Dark Theme**: Modern, professional dark theme with accent colors
+- **Dual Implementation**: Choose between original CSS-based or @xyflow/react implementation
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **React 19** with JavaScript (no TypeScript)
+- **React Router DOM** for routing
+- **Framer Motion** for animations
+- **@xyflow/react** for alternative node-based implementation
+- **CSS Modules** for styling (no Tailwind, no CSS-in-JS)
+- **Create React App** for build tooling
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Dual Implementation
 
-### `npm test`
+This project includes two different implementations of the hub:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 1. Original Implementation (Default)
+- Pure CSS-based positioning and animations
+- Custom SVG connectors
+- Lightweight and performant
+- Full control over styling and behavior
 
-### `npm run build`
+### 2. @xyflow/react Implementation
+- Node-based graph visualization
+- Built-in edge management and animations
+- More interactive features (zoom, pan, etc.)
+- Professional graph library with extensive customization
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Switching Between Implementations
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+**Runtime Toggle**: Use the toggle button in the top-right corner of the hub to switch between implementations.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+**Configuration**: Edit `src/config/hubConfig.js` to set the default implementation:
+```javascript
+export const hubConfig = {
+  useXYFlow: false, // Set to true for @xyflow/react, false for original
+  // ... other config options
+};
+```
 
-### `npm run eject`
+## Project Structure
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```
+src/
+├── components/          # Reusable UI components
+│   ├── Header/         # Navigation header
+│   ├── Footer/         # Site footer
+│   ├── CenterBadge/    # Central TeXUS logo
+│   ├── HubCanvas/      # Main hub container (with toggle)
+│   │   ├── HubCanvasXYFlow.js  # @xyflow/react implementation
+│   │   └── HubCanvasXYFlow.css # XYFlow styles
+│   ├── NodeTile/       # Individual hub nodes (original)
+│   ├── Connectors/     # SVG connection lines (original)
+│   ├── InfoPanel/      # Node information display
+│   └── PageShell/      # Page wrapper with animations
+├── pages/              # Route pages
+│   ├── Home/           # Hub homepage
+│   ├── LocalShocks/    # AI/ML shock detection
+│   ├── Fire/           # Wildfire risk assessment
+│   ├── Energy/         # Demand forecasting
+│   ├── Infra/          # Infrastructure monitoring
+│   ├── CesiumHeat/     # 3D visualization
+│   ├── UTTwin/         # Unit-level digital twin
+│   ├── AUSTWIN/        # Austin city twin
+│   ├── Partners_TeXUSLab/    # Research partner
+│   ├── Partners_UTCityCoLab/ # Urban innovation partner
+│   └── NotFound/       # 404 page
+├── data/               # Data files
+│   └── nodes.js        # Node positions and content
+├── config/             # Configuration files
+│   └── hubConfig.js    # Implementation settings
+├── styles/             # Global styles
+│   ├── reset.css       # CSS reset
+│   ├── theme.css       # Design tokens
+│   └── utilities.css   # Utility classes
+├── routes.js           # Route configuration
+├── App.js              # Main app component
+└── index.js            # App entry point
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Hub Nodes
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+The radial hub features 7 interconnected nodes:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+1. **Local Shocks** - AI/ML shock detection with sensor fusion
+2. **Fire** - Wildfire risk assessment and response planning
+3. **Energy** - Demand forecasting and grid resilience
+4. **Infra** - Infrastructure assets and lifelines monitoring
+5. **Cesium/Heat** - 3D city visualization with thermal layers
+6. **UTTwin** - Unit-level digital twin for operations
+7. **AUSTWIN** - Austin city digital twin for policy sandbox
 
-## Learn More
+## Partners
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- **TeXUSLab** - Research and development in climate and energy systems
+- **UT City CoLab** - Urban innovation and community engagement
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Getting Started
 
-### Code Splitting
+### Prerequisites
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+- Node.js 16+ 
+- npm or yarn
 
-### Analyzing the Bundle Size
+### Installation
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd dt-webpage
+```
 
-### Making a Progressive Web App
+2. Install dependencies:
+```bash
+npm install
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+3. Start the development server:
+```bash
+npm start
+```
 
-### Advanced Configuration
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### Available Scripts
 
-### Deployment
+- `npm start` - Start development server
+- `npm run build` - Build for production
+- `npm test` - Run tests
+- `npm run eject` - Eject from Create React App
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## Design System
 
-### `npm run build` fails to minify
+### Colors
+- Background: `#0b0f14`
+- Surface: `#0f1620`
+- Ink: `#e7e9ec`
+- Muted: `#9aa5b1`
+- Accent: `#5bd0ff`
+- Line: `rgba(231, 233, 236, 0.08)`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### Spacing
+- Space 1: 6px
+- Space 2: 10px
+- Space 3: 16px
+- Space 4: 24px
+- Space 5: 40px
+
+### Border Radius
+- Default: 16px
+
+## Accessibility Features
+
+- Semantic HTML landmarks
+- Keyboard navigation support
+- Focus management with visible focus rings
+- Screen reader support
+- Reduced motion preferences respected
+- High contrast color scheme
+- Proper heading hierarchy
+
+## Browser Support
+
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+
+## Deployment
+
+The app can be deployed to any static hosting service:
+
+1. Build the project:
+```bash
+npm run build
+```
+
+2. Deploy the `build` folder to your hosting service.
+
+## License
+
+This project is licensed under the MIT License.

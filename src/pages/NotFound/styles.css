@@ -1,0 +1,41 @@
+.not-found {
+  text-align: center;
+  padding: var(--space-5) 0;
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.not-found-title {
+  font-size: 6rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: var(--space-2);
+  line-height: 1;
+}
+
+.not-found-subtitle {
+  font-size: 2rem;
+  color: var(--ink);
+  margin-bottom: var(--space-4);
+}
+
+.not-found-text {
+  font-size: 1.125rem;
+  color: var(--muted);
+  max-width: 500px;
+  margin-bottom: var(--space-5);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .not-found-title {
+    font-size: 4rem;
+  }
+  
+  .not-found-subtitle {
+    font-size: 1.5rem;
+  }
+}

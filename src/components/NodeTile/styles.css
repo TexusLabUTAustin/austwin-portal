@@ -1,0 +1,70 @@
+.node-tile {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 200px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--ink);
+  transition: all 200ms ease;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  z-index: 10;
+  cursor: pointer;
+}
+
+.node-tile:hover,
+.node-tile:focus-visible {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: var(--accent);
+  box-shadow: 0 8px 32px rgba(59, 130, 246, 0.3);
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.node-tile:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+.tile-image {
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-2);
+  opacity: 0.8;
+  transition: opacity 200ms ease;
+}
+
+.tile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.node-tile:hover .tile-image,
+.node-tile:focus-visible .tile-image {
+  opacity: 1;
+}
+
+.tile-label {
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+  margin: 0;
+  line-height: 1.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node-tile,
+  .tile-image {
+    transition: none;
+  }
+}

@@ -1,0 +1,10 @@
+.page-shell {
+  min-height: calc(100vh - 200px);
+  padding: var(--space-5) 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-shell {
+    /* Disable animations for reduced motion preference */
+  }
+}
